@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Generate the static CRT-style SVGs for the profile README.
+
+    python scripts/make_assets.py
+
+Writes assets/header.svg, card-casii.svg, card-greenroom.svg, toolbox.svg and footer.svg.
+Edit the text constants below and rerun. Live numbers come from build_cards.py in CI.
+"""
+from __future__ import annotations
+
+import math
+import random
+from pathlib import Path
+
+from crt import BRIGHT, GREEN, REC, cycler, doc, esc, rain, typed, window
+
+OUT = Path(__file__).resolve().parent.parent / "assets"
+
+NAME = "VIDHU SINHA"
+ROLE = "> ai / llm engineer · hinglish speech · document ai"
+BOOT = [
+    ("vidhu@casii:~$ ./boot --profile", "bright"),
+    ("[ OK ] whisper-hinglish.mlmodelc loaded", ""),
+    ("[ OK ] secure enclave: yesterday sealed", ""),
+    ("[ OK ] llm agents online: docs · ocr · rag", ""),
+]
+NOW = [
+    "building LLM agents that read documents",
+    "shipping on-device Hinglish speech AI",
+    "wiring OCR + RAG into real pipelines",
+    "solving NeetCode, one graph at a time",
+    "automating anything I do twice",
+]
+METERS = [("llm agents", 86), ("on-device ml", 72), ("neetcode grind", 58), ("rust (learning)", 31), ("coffee", 100)]
+
+CASII = {
+    "title": "~/projects/casii — all-day recorder · iOS",
+    "name": "CASII",
+    "tag": "[ iOS · 100% on-device ]",
+    "desc": "An iPhone app that listens all day, transcribes Hinglish on-device, and turns spoken promises into reminders.",
+    "points": [
+        "fine-tuned Hinglish Whisper via WhisperKit, Apple Speech fallback",
+        "speaker labels with pyannote models on Core ML",
+        "promises → reminders + daily summaries with FoundationModels",
+        "every finished day sealed: Secure Enclave + recovery key",
+    ],
+    "chips": ["swift", "swiftui", "whisperkit", "core-ml", "foundation-models", "sqlite", "secure-enclave"],
+    "log": [
+        ("capture", "16 kHz mono · VAD gate"),
+        ("whisper", "“kal tak bhej dunga”"),
+        ("speakers", "you"),
+        ("promise", "send it · tomorrow"),
+        ("reminder", "scheduled ✓"),
+        ("seal", "day key → secure enclave"),
+    ],
+}
+
+GREENROOM = {
+    "title": "~/projects/green-room — codename basecamp",
+    "name": "GREEN ROOM",
+    "tag": "[ local-first · full-stack ]",
+    "desc": "My interview-prep workspace: LeetCode, flashcards, system design, and an AI coach that answers from my own notes.",
+    "points": [
+        "LeetCode tracker with a daily gate, coding patterns, flashcards",
+        "system-design notes, code runner, job tracker, TF-IDF résumé scoring",
+        "AI coach with RAG, on Ollama or any OpenAI-compatible model",
+    ],
+    "chips": ["react", "vite", "tailwind", "fastapi", "sqlite", "ollama", "rag"],
+    "status": [("daily leetcode gate", "PASSED"), ("ai coach (rag)", "ONLINE"), ("flashcards", "READY"), ("notes index", "OK")],
+}
+
+SKILLS = [
+    ("languages/", ["python", "swift", "c++", "javascript", "rust (learning)"]),
+    ("ai-backend/", ["llm agents", "rag", "azure doc intelligence", "fastapi", "langfuse · loki"]),
+    ("apple/", ["swiftui", "core ml", "whisperkit", "foundation models", "secure enclave"]),
+    ("web-tooling/", ["react · vite", "tailwind", "sqlite", "git", "github actions"]),
+]
+
+
+# ---- pieces ----------------------------------------------------------------------
+def oscilloscope(width: int, height: int, *, seed: int = 4, period: int = 300, cls: str = "osc") -> tuple[str, str]:
+    """A scrolling speech-like waveform: bursts and pauses, seamlessly looping."""
+    rnd = random.Random(seed)
+    mid = height / 2
+    pts = []
+    bursts = [(rnd.uniform(0, period), rnd.uniform(30, 90), rnd.uniform(.5, 1)) for _ in range(5)]
+    for x in range(0, period + 1, 3):
+        env = sum(a * math.exp(-(((x - c) % period - w / 2) / (w / 3)) ** 2) for c, w, a in bursts if 0 <= (x - c) % period <= w)
+        env = min(1.0, 0.06 + env)
+        y = mid + env * (height / 2 - 3) * math.sin(x * 0.9 + rnd.uniform(-.6, .6))
+        pts.append((x, y))
+    line = " ".join(f"{x:.0f},{y:.1f}" for x, y in pts) + " " + " ".join(f"{x + period:.0f},{y:.1f}" for x, y in pts)
+    css = (f".{cls}{{position:relative;width:{width}px;height:{height}px;overflow:hidden;border:1px solid rgba(51,255,153,.25);"
+           "border-radius:8px;background:repeating-linear-gradient(90deg,rgba(51,255,153,.07) 0 1px,transparent 1px 30px),"
+           "repeating-linear-gradient(rgba(51,255,153,.07) 0 1px,transparent 1px 16px)}"
+           f".{cls} svg{{position:absolute;left:0;top:0;animation:{cls}s 3.2s linear infinite;filter:drop-shadow(0 0 4px {GREEN})}}"
+           f"@keyframes {cls}s{{to{{transform:translateX(-{period}px)}}}}")
+    svg = (f'<div class="{cls}"><svg xmlns="http://www.w3.org/2000/svg" width="{2 * period}" height="{height}">'
+           f'<polyline points="{line}" fill="none" stroke="{GREEN}" stroke-width="1.6"/></svg></div>')
+    return css, svg
+
+
+def cycling_log(name: str, rows: list[tuple[str, str]], *, step: float = 0.9, cycle: float = 9.0) -> tuple[str, str]:
+    css, html = [], []
+    for i, (k, v) in enumerate(rows):
+        on = 100 * (0.4 + i * step) / cycle
+        css.append(f"@keyframes {name}{i}{{0%,{on:.2f}%{{opacity:0}}{on + 0.5:.2f}%,92%{{opacity:1}}96%,100%{{opacity:0}}}}"
+                   f".{name}{i}{{opacity:0;animation:{name}{i} {cycle}s infinite}}")
+        html.append(f'<div class="{name}{i}"><span class="dim">›</span> <span class="k">{esc(k)}</span>'
+                    f'<span class="bright">{esc(v)}</span></div>')
+    return "".join(css), "".join(html)
+
+
+def project_left(d: dict, *, start: float = 0.2) -> str:
+    pts = "".join(f'<div class="pt fade" style="animation-delay:{start + 0.5 + i * 0.15:.2f}s"><span class="glow">[+]</span> {esc(p)}</div>'
+                  for i, p in enumerate(d["points"]))
+    chips = "".join(f'<span class="chip">{esc(c)}</span>' for c in d["chips"])
+    return (f'<div class="left">{typed("$ cat README.md", start, cls="dim")}'
+            f'<div class="pname glow bright">{esc(d["name"])} <span class="tag">{esc(d["tag"])}</span></div>'
+            f'<div class="desc">{esc(d["desc"])}</div>{pts}<div class="chips">{chips}</div></div>')
+
+
+PROJECT_CSS = f"""
+.left{{position:absolute;left:24px;top:46px;width:640px;font-size:15px;line-height:23px}}
+.pname{{margin:6px 0 6px;font-size:44px;line-height:1.1;font-weight:800;letter-spacing:1px;
+  text-shadow:-2px 0 rgba(255,0,90,.55),2px 0 rgba(0,220,255,.55),0 0 18px rgba(51,255,153,.7)}}
+.tag{{font-size:14px;font-weight:400;letter-spacing:0;color:{GREEN};vertical-align:middle;text-shadow:0 0 6px rgba(51,255,153,.6)}}
+.desc{{color:{BRIGHT};font-size:16px;line-height:24px;margin-bottom:10px;max-width:620px}}
+.pt{{color:rgba(217,255,232,.88)}}
+.chips{{margin-top:14px}}
+.right{{position:absolute;left:700px;top:46px;width:428px;height:270px;border:1px solid rgba(51,255,153,.28);border-radius:12px;
+  padding:12px 16px;background:rgba(0,20,8,.55);font-size:14px;line-height:22px}}
+.k{{display:inline-block;width:92px;color:{GREEN}}}
+"""
+
+
+# ---- header ------------------------------------------------------------------------
+def header() -> str:
+    W, H = 1200, 420
+    cyc_css, cyc_html = cycler("nw", NOW, start=4.6)
+    osc_css, osc = oscilloscope(300, 64)
+    boot = "".join(typed(t, 0.3 + i * 0.7, cls=c, per_char=0.022) for i, (t, c) in enumerate(BOOT))
+    meters = "".join(
+        f'<div class="m"><span>{esc(k)}</span><div class="mb"><i style="width:{v}%;animation-delay:{0.4 + i * 0.25:.2f}s"></i></div></div>'
+        for i, (k, v) in enumerate(METERS))
+    css = cyc_css + osc_css + f"""
+.body{{padding:14px 22px;font-size:16px;line-height:25px;text-shadow:0 0 6px rgba(51,255,153,.6)}}
+.big{{margin:8px 0 2px;font-size:72px;line-height:1.02;font-weight:800;letter-spacing:-1px;color:{BRIGHT};opacity:0;
+  text-shadow:-3px 0 rgba(255,0,90,.75),3px 0 rgba(0,220,255,.75),0 0 26px rgba(51,255,153,.85);
+  animation:on .01s 3.3s forwards,jit 2.6s 3.5s steps(1) infinite}}
+@keyframes jit{{0%,90%{{transform:none;clip-path:none}}91%{{transform:translate(4px,-1px) skewX(-8deg);clip-path:inset(0 0 55% 0)}}
+  93%{{transform:translate(-5px,1px);clip-path:inset(40% 0 0 0)}}95%{{transform:translate(2px,0)}}97%{{transform:none;clip-path:none}}}}
+.role{{opacity:0;animation:on .01s 3.8s forwards;color:{GREEN}}}
+.now{{position:relative;height:25px;opacity:0;animation:on .01s 4.4s forwards;color:{BRIGHT}}}
+.now b{{font-weight:400;color:rgba(51,255,153,.6)}}
+.now .slot{{position:absolute;left:8ch;top:0;right:0;height:25px}}
+.cy{{border-right-color:transparent}}
+.side{{padding:14px 18px;font-size:13px;line-height:20px}}
+.rec{{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:{BRIGHT}}}
+.dot{{width:9px;height:9px;border-radius:50%;background:{REC};box-shadow:0 0 10px {REC};animation:blink 1.2s steps(1) infinite}}
+.cap{{margin:12px 0 6px;color:rgba(51,255,153,.6);letter-spacing:2px;font-size:11px}}
+.m{{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:10px;margin:7px 0}}
+.mb{{height:7px;border-radius:4px;background:rgba(51,255,153,.13);overflow:hidden}}
+.mb i{{display:block;height:100%;background:{GREEN};box-shadow:0 0 10px {GREEN};transform-origin:left;
+  animation:load 1.6s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes load{{from{{transform:scaleX(0)}}}}
+"""
+    left = (f'<div class="body">{boot}<div class="big">{esc(NAME)}</div>'
+            f'<div class="role glow">{esc(ROLE)}</div>'
+            f'<div class="now"><b>$ now: </b><span class="slot">{cyc_html}</span></div></div>')
+    side = (f'<div class="side"><div class="rec"><span class="dot"></span>REC · casii is listening</div>{osc}'
+            f'<div class="cap">SYSTEM LOAD</div>{meters}</div>')
+    body = (rain(W, H, seed=9)
+            + window(44, 40, 742, 340, "~/vidhu — zsh", left)
+            + window(812, 40, 344, 340, "sysmon", side))
+    return doc(W, H, f"{NAME.title()}: AI / LLM Engineer. Hinglish speech AI, LLM agents, document AI.", css, body)
+
+
+# ---- project cards -------------------------------------------------------------------
+def casii_card() -> str:
+    W, H = 1200, 372
+    d = CASII
+    osc_css, osc = oscilloscope(394, 54, seed=12, cls="osc2")
+    log_css, log = cycling_log("cl", d["log"])
+    css = PROJECT_CSS + osc_css + log_css + ".right .hd{margin-bottom:8px}.right .lg{margin-top:10px}"
+    right = (f'<div class="right"><div class="hd dim">$ ./pipeline --live</div>{osc}<div class="lg">{log}</div></div>')
+    body = rain(W, H, seed=21, step=46, opacity=(.08, .25)) + window(20, 16, 1160, 340, d["title"], project_left(d) + right)
+    return doc(W, H, "Casii (All-Day Recorder): " + d["desc"], css, body)
+
+
+def greenroom_card() -> str:
+    W, H = 1200, 372
+    d = GREENROOM
+    cols, rows = 22, 6
+    rnd = random.Random(31)
+    cells = "".join(f'<i style="opacity:{rnd.choice([.12, .25, .45, .7, 1]):.2f};animation-delay:{(i % cols) * 0.08:.2f}s"></i>'
+                    for i in range(cols * rows))
+    status = "".join(
+        f'<div class="st fade" style="animation-delay:{1.2 + i * 0.35:.2f}s">{esc(k)} <span class="dots"></span>'
+        f'<span class="bright">[ {esc(v)} ]</span></div>' for i, (k, v) in enumerate(d["status"]))
+    css = PROJECT_CSS + f"""
+.heat{{display:grid;grid-template-columns:repeat({cols},1fr);gap:4px;margin:8px 0 12px}}
+.heat i{{aspect-ratio:1;border-radius:3px;background:{GREEN};box-shadow:0 0 6px rgba(51,255,153,.6);animation:wave 2.6s ease-in-out infinite}}
+@keyframes wave{{0%,100%{{filter:brightness(1)}}50%{{filter:brightness(1.9)}}}}
+.st{{display:flex;align-items:center;gap:8px;white-space:nowrap}}
+.dots{{flex:1;border-bottom:2px dotted rgba(51,255,153,.35);height:1px;margin-top:6px}}
+"""
+    right = f'<div class="right"><div class="dim">$ gate --today</div><div class="heat">{cells}</div>{status}</div>'
+    body = rain(W, H, seed=33, step=46, opacity=(.08, .25)) + window(20, 16, 1160, 340, d["title"], project_left(d) + right)
+    return doc(W, H, "Green Room (codename Basecamp): " + d["desc"], css, body)
+
+
+# ---- toolbox -----------------------------------------------------------------------------
+def toolbox() -> str:
+    W, H = 1200, 290
+    cols = []
+    for i, (folder, items) in enumerate(SKILLS):
+        rows = "".join(f'<div>{"└──" if j == len(items) - 1 else "├──"} <span class="bright">{esc(it)}</span></div>'
+                       for j, it in enumerate(items))
+        cols.append(f'<div class="tc fade" style="animation-delay:{0.6 + i * 0.3:.2f}s"><div class="glow fd">{esc(folder)}</div>{rows}</div>')
+    css = """
+.tb{position:absolute;left:24px;right:24px;top:46px;font-size:15px;line-height:25px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:10px}
+.fd{font-weight:700;margin-bottom:4px}
+.tc{color:rgba(51,255,153,.55)}
+"""
+    inner = f'<div class="tb">{typed("$ tree /usr/local/skills -L 2", 0.2, cls="dim")}<div class="grid">{"".join(cols)}</div></div>'
+    body = rain(W, H, seed=41, step=50, opacity=(.06, .2)) + window(20, 16, 1160, 258, "~/ — skills", inner)
+    return doc(W, H, "Toolbox: " + "; ".join(f"{f} {', '.join(i)}" for f, i in SKILLS), css, body)
+
+
+# ---- footer ------------------------------------------------------------------------------
+def footer() -> str:
+    W, H = 1200, 120
+    css = """
+.ft{position:absolute;left:0;right:0;top:34px;text-align:center;font-size:16px;line-height:26px}
+.ft .ln{display:inline-block}
+"""
+    inner = (f'<div class="ft"><div>{typed("[ connection closed by remote host ]", 0.3, cls="dim")}</div>'
+             f'<div class="bright glow">thanks for listening<span class="cur"></span></div></div>')
+    return doc(W, H, "Thanks for listening", css, rain(W, H, seed=51, step=34, size=13, opacity=(.08, .3)) + inner)
+
+
+def main() -> None:
+    OUT.mkdir(exist_ok=True)
+    files = {"header.svg": header(), "card-casii.svg": casii_card(), "card-greenroom.svg": greenroom_card(),
+             "toolbox.svg": toolbox(), "footer.svg": footer()}
+    for name, svg in files.items():
+        (OUT / name).write_text(svg, encoding="utf-8")
+        print(f"wrote assets/{name} ({len(svg) / 1024:.1f} KB)")
+
+
+if __name__ == "__main__":
+    main()
