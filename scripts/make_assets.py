@@ -17,14 +17,17 @@ from crt import BRIGHT, GREEN, REC, cycler, doc, esc, rain, typed, window
 OUT = Path(__file__).resolve().parent.parent / "assets"
 
 NAME = "VIDHU SINHA"
-ROLE = "> ai / llm engineer · hinglish speech · document ai"
+ROLE = "> lead ai engineer @ altiusoft · llm agents · speech ai"
 BOOT = [
     ("vidhu@casii:~$ ./boot --profile", "bright"),
     ("[ OK ] whisper-hinglish.mlmodelc loaded", ""),
     ("[ OK ] secure enclave: yesterday sealed", ""),
     ("[ OK ] llm agents online: docs · ocr · rag", ""),
+    ("[ OK ] altiusoft: clarion · eklavya · talent-ai", ""),
 ]
 NOW = [
+    "leading AI at Altiusoft",
+    "shipping Clarion, Eklavya and Talent AI",
     "building LLM agents that read documents",
     "shipping on-device Hinglish speech AI",
     "wiring OCR + RAG into real pipelines",
@@ -137,21 +140,21 @@ PROJECT_CSS = f"""
 # ---- header ------------------------------------------------------------------------
 def header() -> str:
     W, H = 1200, 420
-    cyc_css, cyc_html = cycler("nw", NOW, start=4.6)
+    cyc_css, cyc_html = cycler("nw", NOW, start=5.3)
     osc_css, osc = oscilloscope(300, 64)
     boot = "".join(typed(t, 0.3 + i * 0.7, cls=c, per_char=0.022) for i, (t, c) in enumerate(BOOT))
     meters = "".join(
         f'<div class="m"><span>{esc(k)}</span><div class="mb"><i style="width:{v}%;animation-delay:{0.4 + i * 0.25:.2f}s"></i></div></div>'
         for i, (k, v) in enumerate(METERS))
     css = cyc_css + osc_css + f"""
-.body{{padding:14px 22px;font-size:16px;line-height:25px;text-shadow:0 0 6px rgba(51,255,153,.6)}}
+.body{{padding:10px 22px;font-size:16px;line-height:24px;text-shadow:0 0 6px rgba(51,255,153,.6)}}
 .big{{margin:8px 0 2px;font-size:72px;line-height:1.02;font-weight:800;letter-spacing:-1px;color:{BRIGHT};opacity:0;
   text-shadow:-3px 0 rgba(255,0,90,.75),3px 0 rgba(0,220,255,.75),0 0 26px rgba(51,255,153,.85);
-  animation:on .01s 3.3s forwards,jit 2.6s 3.5s steps(1) infinite}}
+  animation:on .01s 4.0s forwards,jit 2.6s 4.2s steps(1) infinite}}
 @keyframes jit{{0%,90%{{transform:none;clip-path:none}}91%{{transform:translate(4px,-1px) skewX(-8deg);clip-path:inset(0 0 55% 0)}}
   93%{{transform:translate(-5px,1px);clip-path:inset(40% 0 0 0)}}95%{{transform:translate(2px,0)}}97%{{transform:none;clip-path:none}}}}
-.role{{opacity:0;animation:on .01s 3.8s forwards;color:{GREEN}}}
-.now{{position:relative;height:25px;opacity:0;animation:on .01s 4.4s forwards;color:{BRIGHT}}}
+.role{{opacity:0;animation:on .01s 4.5s forwards;color:{GREEN}}}
+.now{{position:relative;height:25px;opacity:0;animation:on .01s 5.1s forwards;color:{BRIGHT}}}
 .now b{{font-weight:400;color:rgba(51,255,153,.6)}}
 .now .slot{{position:absolute;left:8ch;top:0;right:0;height:25px}}
 .cy{{border-right-color:transparent}}
@@ -173,7 +176,7 @@ def header() -> str:
     body = (rain(W, H, seed=9)
             + window(44, 40, 742, 340, "~/vidhu — zsh", left)
             + window(812, 40, 344, 340, "sysmon", side))
-    return doc(W, H, f"{NAME.title()}: AI / LLM Engineer. Hinglish speech AI, LLM agents, document AI.", css, body)
+    return doc(W, H, f"{NAME.title()}: Lead AI Engineer at Altiusoft. LLM agents, document AI, Hinglish speech AI.", css, body)
 
 
 # ---- project cards -------------------------------------------------------------------
@@ -229,6 +232,64 @@ def toolbox() -> str:
     return doc(W, H, "Toolbox: " + "; ".join(f"{f} {', '.join(i)}" for f, i in SKILLS), css, body)
 
 
+# ---- whoami (neofetch) ---------------------------------------------------------------
+LOGO = [
+    "██╗   ██╗███████╗",
+    "██║   ██║██╔════╝",
+    "██║   ██║███████╗",
+    "╚██╗ ██╔╝╚════██║",
+    " ╚████╔╝ ███████║",
+    "  ╚═══╝  ╚══════╝",
+]
+FETCH = [
+    ("role", "Lead AI Engineer @ Altiusoft"),
+    ("built", "Clarion · Eklavya · Talent AI, from scratch"),
+    ("clarion", "meeting intelligence: transcripts → summaries, insights, action items"),
+    ("focus", "LLM agents · document AI · RAG · LLM observability"),
+    ("stack", "Python · FastAPI · Azure · Langfuse · Loki · Swift"),
+    ("side", "Casii: on-device Hinglish speech AI for iPhone"),
+    ("learning", "Rust"),
+    ("habits", "automate anything twice · personal data stays on-device"),
+    ("shell", "pair-programming with Claude Code"),
+    ("uptime", "on GitHub since 2019"),
+]
+
+
+def whoami() -> str:
+    W, H = 1200, 462
+    logo = "".join(f'<div class="lg" style="animation-delay:{0.4 + i * 0.08:.2f}s">{esc(row)}</div>' for i, row in enumerate(LOGO))
+    rows = "".join(
+        f'<div class="kv fade" style="animation-delay:{1.0 + i * 0.16:.2f}s"><span class="k">{esc(k)}</span>'
+        f'<span class="v">{esc(v)}</span></div>' for i, (k, v) in enumerate(FETCH))
+    swatches = ["#03140a", "#0f3d22", "#148a4a", "#22cc6e", GREEN, BRIGHT, "rgba(255,0,90,.85)", "rgba(0,220,255,.85)"]
+    blocks = "".join(f'<i style="background:{c}"></i>' for c in swatches)
+    t_end = 1.0 + len(FETCH) * 0.16
+    css = f"""
+.nf{{position:absolute;left:28px;right:28px;top:44px;font-size:15px;line-height:25px}}
+.art{{position:absolute;left:0;top:44px;width:300px;text-align:center}}
+.lg{{white-space:pre;font-size:21px;line-height:23px;color:{GREEN};opacity:0;animation:on .01s forwards;
+  text-shadow:-2px 0 rgba(255,0,90,.5),2px 0 rgba(0,220,255,.5),0 0 14px rgba(51,255,153,.8)}}
+.dev{{margin-top:16px;font-size:30px;color:{BRIGHT};opacity:0;animation:on .01s 1s forwards;text-shadow:0 0 16px rgba(51,255,153,.8)}}
+.devl{{font-size:11px;letter-spacing:3px;color:rgba(51,255,153,.55)}}
+.info{{position:absolute;left:330px;right:0;top:40px}}
+.hd{{color:{BRIGHT};font-weight:700}}.hd b{{color:{GREEN}}}
+.rule{{color:rgba(51,255,153,.45);margin-bottom:2px}}
+.kv{{display:grid;grid-template-columns:96px 1fr;white-space:nowrap}}
+.k{{color:{GREEN};font-weight:700;text-shadow:0 0 6px rgba(51,255,153,.6)}}
+.v{{color:rgba(217,255,232,.92)}}
+.sw{{display:flex;gap:0;margin-top:12px;opacity:0;animation:on .01s {t_end:.2f}s forwards}}
+.sw i{{width:34px;height:16px}}
+"""
+    inner = (f'<div class="nf">{typed("$ neofetch --user vidhu", 0.15, cls="dim")}'
+             f'<div class="art">{logo}<div class="dev">विधु</div><div class="devl">VIDHU</div></div>'
+             f'<div class="info"><div class="hd fade" style="animation-delay:.8s"><b>vidhu</b>@<b>altiusoft</b></div>'
+             f'<div class="rule fade" style="animation-delay:.85s">{"─" * 32}</div>{rows}'
+             f'<div class="sw">{blocks}</div></div></div>')
+    body = rain(W, H, seed=91, step=44, opacity=(.06, .22)) + window(20, 16, 1160, H - 32, "~/ — neofetch", inner)
+    alt = "whoami: Vidhu Sinha. " + ". ".join(f"{k}: {v}" for k, v in FETCH)
+    return doc(W, H, alt, css, body)
+
+
 # ---- footer ------------------------------------------------------------------------------
 def footer() -> str:
     W, H = 1200, 120
@@ -244,7 +305,7 @@ def footer() -> str:
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     files = {"header.svg": header(), "card-casii.svg": casii_card(), "card-greenroom.svg": greenroom_card(),
-             "toolbox.svg": toolbox(), "footer.svg": footer()}
+             "toolbox.svg": toolbox(), "whoami.svg": whoami(), "footer.svg": footer()}
     for name, svg in files.items():
         (OUT / name).write_text(svg, encoding="utf-8")
         print(f"wrote assets/{name} ({len(svg) / 1024:.1f} KB)")

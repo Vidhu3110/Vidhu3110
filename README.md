@@ -1,4 +1,4 @@
-<a href="https://vidhu3110.github.io"><img src="./assets/header.svg" width="100%" alt="Vidhu Sinha, AI / LLM Engineer. A CRT terminal boots: whisper-hinglish model loaded, secure enclave sealed, LLM agents online. Now: building LLM agents that read documents, shipping on-device Hinglish speech AI."></a>
+<a href="https://vidhu3110.github.io"><img src="./assets/header.svg" width="100%" alt="Vidhu Sinha, Lead AI Engineer at Altiusoft. A CRT terminal boots: whisper-hinglish model loaded, secure enclave sealed, LLM agents online. Now: building LLM agents that read documents, shipping on-device Hinglish speech AI."></a>
 
 <p align="center">
   <a href="https://vidhu3110.github.io"><img src="https://img.shields.io/badge/%3E__portfolio-vidhu3110.github.io-33ff99?style=for-the-badge&labelColor=010402" alt="Portfolio: vidhu3110.github.io"></a>
@@ -9,21 +9,7 @@
 
 ### `$ whoami`
 
-```python
-class Vidhu:
-    role       = "AI / LLM Engineer"
-    day_job    = {
-        "llm_agents":    "turn messy forms and documents into clean, structured data",
-        "document_ai":   "OCR pipelines on Azure Document Intelligence, with RAG on top",
-        "observability": "tracing with Langfuse, platform health checks on Loki logs",
-    }
-    side_quest = "Casii: an iPhone app that understands Hinglish, fully on-device"
-    habits     = [
-        "automate anything I do twice",
-        "keep personal data on-device",
-        "pair-program with Claude Code",
-    ]
-```
+<img src="./assets/whoami.svg" width="100%" alt="whoami: Vidhu Sinha, Lead AI Engineer at Altiusoft. Built Clarion, Eklavya and Talent AI from scratch. Clarion: meeting intelligence, from transcripts to summaries, insights and action items. Focus: LLM agents, document AI, RAG, LLM observability. Stack: Python, FastAPI, Azure, Langfuse, Loki, Swift. Side project: Casii, on-device Hinglish speech AI for iPhone. Learning Rust. On GitHub since 2019.">
 
 ### `$ ls ~/projects`
 
