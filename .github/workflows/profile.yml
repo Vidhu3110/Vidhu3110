@@ -24,11 +24,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Build live cards and README block
+      - name: Build live cards
         env:
           # Optional: a fine-grained token with read access to your repos adds private repos to the language totals.
           GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
-        run: python scripts/build_cards.py --user "${{ github.repository_owner }}" --out dist --readme README.md
+        run: python scripts/build_cards.py --user "${{ github.repository_owner }}" --out dist
 
       - name: Snake
         uses: Platane/snk/svg-only@v3
