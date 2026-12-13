@@ -3,7 +3,7 @@
 
     python scripts/make_assets.py
 
-Writes assets/header.svg, card-casii.svg, card-greenroom.svg, toolbox.svg and footer.svg.
+Writes assets/header.svg, the project cards, architecture.svg, toolbox.svg, whoami.svg and footer.svg.
 Edit the text constants below and rerun. Live numbers come from build_cards.py in CI.
 """
 from __future__ import annotations
@@ -12,6 +12,7 @@ import math
 import random
 from pathlib import Path
 
+from arch import architecture
 from crt import BRIGHT, GREEN, REC, cycler, doc, esc, rain, typed, window
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
@@ -31,10 +32,27 @@ NOW = [
     "building LLM agents that read documents",
     "shipping on-device Hinglish speech AI",
     "wiring OCR + RAG into real pipelines",
-    "solving NeetCode, one graph at a time",
+    "building Oriel, a Mac browser with a private AI",
+    "drawing system designs that survive prod",
     "automating anything I do twice",
 ]
-METERS = [("llm agents", 86), ("on-device ml", 72), ("neetcode grind", 58), ("rust (learning)", 31), ("coffee", 100)]
+METERS = [("llm agents", 86), ("on-device ml", 72), ("system design", 74), ("rust (learning)", 31), ("coffee", 100)]
+
+ORIEL = {
+    "title": "~/products/oriel — mac browser · proprietary",
+    "name": "ORIEL",
+    "tag": "[ macOS · proprietary ]",
+    "desc": "A Mac browser whose AI sidebar reads your tabs on-device. Mail and bank tabs stay private.",
+    "points": [
+        "Rust core + Tauri chrome; tabs are bare WKWebViews with no app bridge",
+        "Apple Foundation Models on-device; Private Cloud Compute opt-in",
+        "long pages read in parts and merged, never silently cut off",
+        "saved passwords in the Keychain, unlocked with Touch ID",
+    ],
+    "chips": ["rust", "tauri", "wry", "webkit", "swift", "foundation-models", "keychain"],
+    "answer": ["reading part 1 of 2…", "reading part 2 of 2…", "• tokio: async runtime", "• axum: web framework",
+               "• axum runs on tokio", "• mail tab: skipped"],
+}
 
 CASII = {
     "title": "~/projects/casii — all-day recorder · iOS",
@@ -191,6 +209,41 @@ def casii_card() -> str:
     return doc(W, H, "Casii (All-Day Recorder): " + d["desc"], css, body)
 
 
+def oriel_card() -> str:
+    W, H = 1200, 372
+    d = ORIEL
+    cycle, step = 10.0, 1.0
+    lines_css, lines = [], []
+    for i, text in enumerate(d["answer"]):
+        on = 100 * (1.2 + i * step) / cycle
+        lines_css.append(f"@keyframes oa{i}{{0%,{on:.2f}%{{opacity:0}}{on + 0.5:.2f}%,93%{{opacity:1}}97%,100%{{opacity:0}}}}"
+                         f".oa{i}{{opacity:0;animation:oa{i} {cycle}s infinite}}")
+        cls = "dim" if text.startswith("reading") else "bright"
+        lines.append(f'<div class="oa{i} {cls}">{esc(text)}</div>')
+    skel = "".join(f'<div class="sk" style="width:{w}%"></div>' for w in (88, 64, 92, 40, 76, 58, 84, 30, 70, 50))
+    css = PROJECT_CSS + "".join(lines_css) + f"""
+.bw{{margin-top:8px;height:218px;border:1px solid rgba(51,255,153,.3);border-radius:10px;overflow:hidden;background:rgba(0,10,4,.75)}}
+.tb{{display:flex;align-items:center;gap:6px;height:30px;padding:0 9px;border-bottom:1px solid rgba(51,255,153,.2);font-size:11px;line-height:16px}}
+.tb i{{width:8px;height:8px;border-radius:50%;background:#ff5f57;flex:none}}.tb i+i{{background:#febc2e}}.tb i+i+i{{background:#28c840;margin-right:4px}}
+.t{{padding:1px 7px;border-radius:5px;color:rgba(217,255,232,.55);white-space:nowrap}}
+.t.on{{background:rgba(51,255,153,.16);color:{BRIGHT}}}
+.t.pv{{color:{REC};border:1px dashed rgba(255,77,109,.55)}}
+.pg{{display:flex;height:187px}}
+.page{{flex:1;padding:14px 12px;border-right:1px solid rgba(51,255,153,.2)}}
+.sk{{height:7px;border-radius:4px;background:rgba(51,255,153,.15);margin:0 0 9px}}
+.sb{{width:198px;padding:8px 10px;font-size:12px;line-height:18px}}
+.pill{{display:inline-block;padding:0 7px;border-radius:9px;border:1px solid rgba(51,255,153,.45);font-size:11px;margin-bottom:7px}}
+.q{{margin:0 0 6px auto;width:max-content;padding:1px 8px;border-radius:8px 8px 2px 8px;background:rgba(51,255,153,.16);color:{BRIGHT}}}
+"""
+    right = (f'<div class="right"><div class="dim">$ oriel --sidebar</div><div class="bw">'
+             f'<div class="tb"><i></i><i></i><i></i><span class="t on">tokio.rs</span><span class="t">docs.rs/axum</span>'
+             f'<span class="t pv">mail · private</span></div>'
+             f'<div class="pg"><div class="page">{skel}</div><div class="sb"><div class="pill">● stays on this Mac</div>'
+             f'<div class="q">compare these tabs</div>{"".join(lines)}</div></div></div></div>')
+    body = rain(W, H, seed=45, step=46, opacity=(.08, .25)) + window(20, 16, 1160, 340, d["title"], project_left(d) + right)
+    return doc(W, H, "Oriel: " + d["desc"] + " Proprietary.", css, body)
+
+
 def greenroom_card() -> str:
     W, H = 1200, 372
     d = GREENROOM
@@ -247,7 +300,7 @@ FETCH = [
     ("clarion", "meeting intelligence: transcripts → summaries, insights, action items"),
     ("focus", "LLM agents · document AI · RAG · LLM observability"),
     ("stack", "Python · FastAPI · Azure · Langfuse · Loki · Swift"),
-    ("side", "Casii: on-device Hinglish speech AI for iPhone"),
+    ("side", "Oriel: Mac browser with a private AI · Casii: Hinglish speech AI"),
     ("learning", "Rust"),
     ("habits", "automate anything twice · personal data stays on-device"),
     ("shell", "pair-programming with Claude Code"),
@@ -304,7 +357,8 @@ def footer() -> str:
 
 def main() -> None:
     OUT.mkdir(exist_ok=True)
-    files = {"header.svg": header(), "card-casii.svg": casii_card(), "card-greenroom.svg": greenroom_card(),
+    files = {"header.svg": header(), "card-oriel.svg": oriel_card(), "card-casii.svg": casii_card(),
+             "card-greenroom.svg": greenroom_card(), "architecture.svg": architecture(),
              "toolbox.svg": toolbox(), "whoami.svg": whoami(), "footer.svg": footer()}
     for name, svg in files.items():
         (OUT / name).write_text(svg, encoding="utf-8")

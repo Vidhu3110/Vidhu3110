@@ -9,13 +9,19 @@
 
 ### `$ whoami`
 
-<img src="./assets/whoami.svg" width="100%" alt="whoami: Vidhu Sinha, Lead AI Engineer at Altiusoft. Built Clarion, Eklavya and Talent AI from scratch. Clarion: meeting intelligence, from transcripts to summaries, insights and action items. Focus: LLM agents, document AI, RAG, LLM observability. Stack: Python, FastAPI, Azure, Langfuse, Loki, Swift. Side project: Casii, on-device Hinglish speech AI for iPhone. Learning Rust. On GitHub since 2019.">
+<img src="./assets/whoami.svg" width="100%" alt="whoami: Vidhu Sinha, Lead AI Engineer at Altiusoft. Built Clarion, Eklavya and Talent AI from scratch. Clarion: meeting intelligence, from transcripts to summaries, insights and action items. Focus: LLM agents, document AI, RAG, LLM observability. Stack: Python, FastAPI, Azure, Langfuse, Loki, Swift. Side projects: Oriel, a Mac browser with a private AI sidebar, and Casii, on-device Hinglish speech AI for iPhone. Learning Rust. On GitHub since 2019.">
 
 ### `$ ls ~/projects`
+
+<a href="https://vidhu3110.github.io/#oriel"><img src="./assets/card-oriel.svg" width="100%" alt="Oriel: a Mac browser whose AI sidebar reads your tabs on-device; mail and bank tabs stay private. Rust core and Tauri chrome, tabs are bare WKWebViews with no app bridge, Apple Foundation Models on-device with Private Cloud Compute opt-in, long pages read in parts, passwords in the Keychain behind Touch ID. Proprietary."></a>
 
 <a href="https://github.com/Vidhu3110/Casii"><img src="./assets/card-casii.svg" width="100%" alt="Casii (All-Day Recorder): an iPhone app that listens all day, transcribes Hinglish on-device with fine-tuned Whisper, labels speakers with pyannote on Core ML, turns spoken promises into reminders with FoundationModels, and seals every finished day with Secure Enclave encryption."></a>
 
 <a href="https://github.com/Vidhu3110/basecamp"><img src="./assets/card-greenroom.svg" width="100%" alt="Green Room (codename Basecamp): my local-first interview-prep workspace with a LeetCode tracker and daily gate, flashcards, system-design notes, a job tracker and an AI coach that answers from my own notes with RAG. React, FastAPI, SQLite, Ollama."></a>
+
+### `$ cat ~/design/*.arch`
+
+<img src="./assets/architecture.svg" width="100%" alt="System design, animated. Oriel: a question goes from the sidebar to the page reader, through a privacy gate that keeps mail and bank tabs out, is split into parts if too long, and runs on Apple's on-device model; the answer streams back. Casii: microphone, voice gate, WhisperKit Hinglish transcription, conversations, speakers, commitments into reminders, and a nightly job that seals each day with the Secure Enclave.">
 
 ### `$ tree /usr/local/skills`
 
@@ -27,21 +33,6 @@
   <img src="https://raw.githubusercontent.com/Vidhu3110/Vidhu3110/output/stats.svg" width="49.4%" alt="Contribution stats for the last 12 months">
   <img src="https://raw.githubusercontent.com/Vidhu3110/Vidhu3110/output/languages.svg" width="49.4%" alt="Top languages by bytes of code">
 </p>
-
-<a href="https://github.com/Vidhu3110/DSA"><img src="https://raw.githubusercontent.com/Vidhu3110/Vidhu3110/output/dsa.svg" width="100%" alt="NeetCode problems solved, new problems per month, and the latest solves"></a>
-
-<details>
-<summary><code>$ git log --oneline -5</code> &nbsp;latest NeetCode solves, synced automatically</summary>
-
-<!-- DSA:START -->
-- [Maximum Sum Circular Subarray](https://github.com/Vidhu3110/DSA/tree/main/Data%20Structures%20%26%20Algorithms/maximum-sum-circular-subarray) <sub>Sep 29</sub>
-- [Maximum Subarray](https://github.com/Vidhu3110/DSA/tree/main/Data%20Structures%20%26%20Algorithms/maximum-subarray) <sub>Aug 20</sub>
-- [Course Schedule](https://github.com/Vidhu3110/DSA/tree/main/Data%20Structures%20%26%20Algorithms/course-schedule) <sub>Jun 1</sub>
-- [Clone Graph](https://github.com/Vidhu3110/DSA/tree/main/Data%20Structures%20%26%20Algorithms/clone-graph) <sub>Jun 1</sub>
-- [Rotting Fruit](https://github.com/Vidhu3110/DSA/tree/main/Data%20Structures%20%26%20Algorithms/rotting-fruit) <sub>Jun 1</sub>
-<!-- DSA:END -->
-
-</details>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Vidhu3110/Vidhu3110/output/snake-dark.svg">

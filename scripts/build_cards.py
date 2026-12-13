@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Build the live CRT-style profile cards and refresh the README's auto-updated section.
+"""Build the live CRT-style profile cards.
 
 Runs in GitHub Actions every 6 hours (see .github/workflows/profile.yml). Locally:
 
     GITHUB_TOKEN=$(gh auth token) python scripts/build_cards.py --user Vidhu3110
 
-Writes dist/stats.svg, dist/languages.svg and dist/dsa.svg, and rewrites the block between
-<!-- DSA:START --> and <!-- DSA:END --> in README.md. Standard library only.
+Writes dist/stats.svg and dist/languages.svg. Standard library only.
 
 With the default Actions token only public repos count toward languages. Add a fine-grained
 token with read access to your repos as the PROFILE_TOKEN secret to include private ones
@@ -18,10 +17,8 @@ import argparse
 import datetime as dt
 import json
 import os
-import re
 import sys
 import traceback
-import urllib.parse
 import urllib.request
 from collections import Counter
 from pathlib import Path
@@ -32,9 +29,6 @@ API = "https://api.github.com"
 SKIP_LANGS = {"Jupyter Notebook", "HTML", "CSS", "SCSS", "CMake", "Makefile", "Batchfile",
               "Dockerfile", "Shell", "PowerShell", "Procfile"}
 WEEKDAYS = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"]
-SUBMISSION = re.compile(r"^Add:\s*(?P<slug>[a-z0-9-]+)\s*-\s*submission-\d+", re.I)
-LANG_NAMES = {"cpp": "C++", "py": "Python", "java": "Java", "js": "JavaScript", "ts": "TypeScript",
-              "go": "Go", "rs": "Rust", "swift": "Swift", "kt": "Kotlin", "c": "C", "cs": "C#"}
 
 
 # ---- GitHub API ----------------------------------------------------------------
@@ -180,110 +174,11 @@ def languages_card(repos: list[dict]) -> str:
     return doc(W, H, "Top languages: " + ", ".join(f"{n} {100 * v / total:.0f}%" for n, v in top), css, body)
 
 
-# ---- DSA card + README block -------------------------------------------------------
-def dsa_data(user: str, repo: str, token: str) -> dict:
-    branch = request(f"/repos/{user}/{repo}", token)["default_branch"]
-    tree = request(f"/repos/{user}/{repo}/git/trees/{branch}?recursive=1", token)["tree"]
-    subs = [t["path"] for t in tree if t["type"] == "blob" and "/submission-" in t["path"]]
-    problem_dirs = {p.rsplit("/", 1)[0] for p in subs}
-
-    first_seen: dict[str, dt.date] = {}
-    last_seen: dict[str, dt.date] = {}
-    for page in range(1, 21):
-        commits = request(f"/repos/{user}/{repo}/commits?per_page=100&page={page}", token)
-        if not commits:
-            break
-        for c in commits:
-            m = SUBMISSION.match(c["commit"]["message"])
-            if m:
-                when = dt.date.fromisoformat(c["commit"]["author"]["date"][:10])
-                first_seen[m["slug"]] = min(first_seen.get(m["slug"], when), when)
-                last_seen[m["slug"]] = max(last_seen.get(m["slug"], when), when)
-
-    dir_for = {d.rsplit("/", 1)[-1]: d for d in problem_dirs}
-    latest = sorted(last_seen.items(), key=lambda kv: kv[1], reverse=True)[:5]
-    return {"branch": branch, "problems": len(problem_dirs), "submissions": len(subs),
-            "langs": Counter(p.rsplit(".", 1)[-1] for p in subs), "first_seen": first_seen,
-            "latest": [(slug, when, dir_for.get(slug)) for slug, when in latest]}
-
-
-def pretty(slug: str) -> str:
-    small = {"a", "an", "of", "in", "the", "and", "to", "from", "on"}
-    return " ".join(w.upper() if w in {"ii", "iii", "bst", "lru"} else (w if i and w in small else w.capitalize())
-                    for i, w in enumerate(slug.split("-")))
-
-
-def dsa_card(d: dict) -> str:
-    W, H = 1200, 300
-    t = today()
-    months, (y, m) = [], (t.year, t.month)
-    for _ in range(12):
-        months.append((y, m))
-        y, m = (y, m - 1) if m > 1 else (y - 1, 12)
-    months.reverse()
-    per_month = Counter((d0.year, d0.month) for d0 in d["first_seen"].values())
-    counts = [per_month.get(k, 0) for k in months]
-    peak = max(counts) or 1
-    cols = "".join(
-        f'<div class="mc"><span class="n">{n or ""}</span><i class="grow" style="height:{max(3, 100 * n / peak):.0f}%;'
-        f'opacity:{1 if n else .15};animation-delay:{0.5 + i * 0.07:.2f}s"></i>'
-        f'<span class="mo">{dt.date(yy, mm, 1).strftime("%b")[0]}</span></div>'
-        for i, ((yy, mm), n) in enumerate(zip(months, counts)))
-    log = "".join(
-        f'<div class="lg fade" style="animation-delay:{0.8 + i * 0.2:.2f}s;opacity:0"><span class="dim">{fmt_date(when):>6}</span> '
-        f'<span class="bright">{esc(slug if len(slug) <= 30 else slug[:29] + "…")}</span></div>'
-        for i, (slug, when, _) in enumerate(d["latest"]))
-    langs = ", ".join(LANG_NAMES.get(k, k) for k, _ in d["langs"].most_common(3))
-    css = CARD_CSS + f"""
-.a{{position:absolute;left:24px;top:44px;width:300px}}
-.big{{font-size:96px;line-height:1;margin:6px 0 2px}}
-.b{{position:absolute;left:360px;top:44px;width:400px;height:200px}}
-.chart{{display:flex;gap:10px;height:150px;margin-top:8px}}
-.mc{{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}}
-.mc i{{width:100%;background:{GREEN};border-radius:3px;box-shadow:0 0 10px rgba(51,255,153,.55)}}
-.mc .n{{font-size:11px;color:{BRIGHT};margin-bottom:4px}}.mc .mo{{font-size:11px;color:rgba(51,255,153,.55);margin-top:6px}}
-.c{{position:absolute;left:800px;top:44px;width:340px}}
-.lg{{font-size:13px;line-height:27px;white-space:nowrap;border-bottom:1px dashed rgba(51,255,153,.18)}}
-"""
-    inner = (f'<div class="a">{typed("$ neetcode --progress", 0.2, cls="dim")}<div class="big">{d["problems"]}</div>'
-             f'<div style="color:{BRIGHT}">problems solved</div><div class="dim">{d["submissions"]} accepted · {esc(langs)}</div></div>'
-             f'<div class="b"><div class="dim">new problems / month</div><div class="chart">{cols}</div></div>'
-             f'<div class="c">{typed("$ git log --oneline -5", 0.4, cls="dim")}{log}</div>'
-             f'<div class="foot"><span>auto-synced from neetcode.io</span><span>updated {fmt_date(t)}</span></div>')
-    body = rain(W, H, seed=81, step=46, opacity=(.06, .2)) + window(14, 14, W - 28, H - 28, "~/dsa — neetcode", inner)
-    return doc(W, H, f"{d['problems']} NeetCode problems solved; latest: " + ", ".join(pretty(s) for s, _, _ in d["latest"]), css, body)
-
-
-def readme_block(user: str, repo: str, d: dict) -> str:
-    lines = []
-    for slug, when, path in d["latest"]:
-        url = f"https://github.com/{user}/{repo}"
-        if path:
-            url += f"/tree/{d['branch']}/" + urllib.parse.quote(path)
-        lines.append(f"- [{pretty(slug)}]({url}) <sub>{fmt_date(when)}</sub>")
-    return "\n".join(lines)
-
-
-def replace_block(readme: Path, name: str, body: str) -> bool:
-    text = readme.read_text(encoding="utf-8")
-    pattern = re.compile(rf"(<!-- {name}:START -->)(.*?)(<!-- {name}:END -->)", re.S)
-    if not pattern.search(text):
-        print(f"README has no {name} markers; skipped", file=sys.stderr)
-        return False
-    new = pattern.sub(lambda m: f"{m[1]}\n{body}\n{m[3]}", text)
-    if new != text:
-        readme.write_text(new, encoding="utf-8")
-        return True
-    return False
-
-
 # ---- main --------------------------------------------------------------------------
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--user", required=True)
-    ap.add_argument("--dsa-repo", default="DSA")
     ap.add_argument("--out", default="dist")
-    ap.add_argument("--readme", default="README.md")
     args = ap.parse_args()
 
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
@@ -293,7 +188,6 @@ def main() -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    failures = 0
     try:
         data = graphql(PROFILE_QUERY, token, login=args.user)["user"]
         (out / "stats.svg").write_text(stats_card(data["contributionsCollection"]["contributionCalendar"]), encoding="utf-8")
@@ -301,18 +195,8 @@ def main() -> int:
         print("built stats.svg, languages.svg")
     except Exception:
         traceback.print_exc()
-        failures += 1
-
-    try:
-        d = dsa_data(args.user, args.dsa_repo, token)
-        (out / "dsa.svg").write_text(dsa_card(d), encoding="utf-8")
-        changed = replace_block(Path(args.readme), "DSA", readme_block(args.user, args.dsa_repo, d))
-        print(f"built dsa.svg ({d['problems']} problems); README {'updated' if changed else 'unchanged'}")
-    except Exception:
-        traceback.print_exc()
-        failures += 1
-
-    return 1 if failures == 2 else 0  # one card failing shouldn't stop the others from publishing
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
