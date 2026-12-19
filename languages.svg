@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="340" viewBox="0 0 590 340" role="img" aria-label="Top languages: JavaScript 39%, Swift 28%, Python 28%, C++ 5%"><title>Top languages: JavaScript 39%, Swift 28%, Python 28%, C++ 5%</title><foreignObject x="0" y="0" width="590" height="340"><div xmlns="http://www.w3.org/1999/xhtml" class="s"><style>
+.s{position:relative;width:590px;height:340px;overflow:hidden;border-radius:22px;background:#010402;font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace;color:#33ff99;
+  box-sizing:border-box}
+.s *{box-sizing:border-box}
+.glow{text-shadow:0 0 6px rgba(51,255,153,.75),0 0 18px rgba(51,255,153,.25)}
+.bright{color:#d9ffe8}.dim{color:rgba(51,255,153,.5)}.rec{color:#ff4d6d}
+.term{position:absolute;border-radius:16px;background:rgba(0,12,5,.9);border:1px solid rgba(51,255,153,.42);
+  box-shadow:0 0 44px rgba(0,255,120,.18),inset 0 0 80px rgba(0,0,0,.85);overflow:hidden}
+.bar{height:32px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid rgba(51,255,153,.18);
+  color:rgba(51,255,153,.55);font-size:12px;white-space:nowrap}
+.bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57;flex:none}.bar i+i{background:#febc2e}
+.bar i+i+i{background:#28c840;margin-right:8px}
+.cur{display:inline-block;width:.6em;height:1.05em;background:#33ff99;vertical-align:-.18em;margin-left:2px;
+  box-shadow:0 0 8px #33ff99;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.chip{display:inline-block;margin:0 8px 8px 0;padding:3px 9px;border:1px solid rgba(51,255,153,.35);border-radius:6px;
+  font-size:12px;color:#d9ffe8;background:rgba(51,255,153,.06)}
+.col{position:absolute;top:0;color:#1dff7a;text-shadow:0 0 8px #00ff66;animation:fall linear infinite;white-space:nowrap;
+  -webkit-mask-image:linear-gradient(transparent,#000 75%);mask-image:linear-gradient(transparent,#000 75%)}
+@keyframes fall{from{transform:translateY(-110%)}to{transform:translateY(380px)}}
+.ln{white-space:nowrap;overflow:hidden;width:0;animation-name:type;animation-fill-mode:forwards}
+@keyframes type{to{width:var(--w)}}
+.fade{opacity:0;animation:on .01s forwards}
+@keyframes on{to{opacity:1}}
+.crt{position:absolute;inset:0;pointer-events:none;border-radius:22px;
+  background:repeating-linear-gradient(rgba(0,0,0,0) 0 2px,rgba(0,0,0,.32) 2px 3px),
+  radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.72) 100%);animation:flick 5s infinite}
+@keyframes flick{0%,100%{opacity:1}46%{opacity:.86}47%{opacity:1}73%{opacity:.92}}
+.roll{position:absolute;left:0;right:0;top:0;height:110px;pointer-events:none;
+  background:linear-gradient(transparent,rgba(51,255,153,.055),transparent);animation:roll 7s linear infinite}
+@keyframes roll{from{transform:translateY(-110px)}to{transform:translateY(340px)}}
+@media (prefers-reduced-motion:reduce){.col,.roll,.crt{animation:none}}
+
+.in{position:absolute;left:22px;right:22px;top:44px;font-size:14px;line-height:22px}
+.big{font-weight:800;color:#d9ffe8;letter-spacing:-1px;
+  text-shadow:-2px 0 rgba(255,0,90,.55),2px 0 rgba(0,220,255,.55),0 0 22px rgba(51,255,153,.8)}
+.foot{position:absolute;left:22px;right:22px;bottom:12px;display:flex;justify-content:space-between;font-size:11px;color:rgba(51,255,153,.55)}
+.grow{transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}}
+
+.rows{margin-top:12px}
+.row{display:grid;grid-template-columns:13ch 1fr 7ch;align-items:center;font-size:15px;line-height:33px;white-space:nowrap}
+.br{letter-spacing:-1px;overflow:hidden}
+.pc{text-align:right;color:rgba(217,255,232,.85)}
+</style><div class="col" style="left:3px;font-size:16px;line-height:18px;animation-duration:6.5s;animation-delay:-7.3s;opacity:0.13">य<br/>०<br/>अ<br/>ज<br/>औ<br/>९<br/>ग<br/>ज<br/>ऊ<br/>ग<br/>य<br/>ई<br/>ह</div><div class="col" style="left:42px;font-size:16px;line-height:18px;animation-duration:4.8s;animation-delay:-7.3s;opacity:0.18">ब<br/>९<br/>ओ<br/>त<br/>२<br/>क<br/>इ<br/>त<br/>ह<br/>आ<br/>द<br/>२<br/>स<br/>ग<br/>औ<br/>ड<br/>प<br/>फ<br/>ए<br/>३<br/>आ<br/>छ</div><div class="col" style="left:82px;font-size:16px;line-height:18px;animation-duration:6.1s;animation-delay:-4.4s;opacity:0.14">ठ<br/>स<br/>आ<br/>ज<br/>त<br/>घ<br/>ध<br/>आ<br/>उ<br/>ए<br/>छ<br/>ए<br/>ट</div><div class="col" style="left:124px;font-size:16px;line-height:18px;animation-duration:7.5s;animation-delay:-7.7s;opacity:0.06">त<br/>ट<br/>ए<br/>घ<br/>ठ<br/>०<br/>घ<br/>क<br/>श<br/>फ<br/>भ<br/>ल<br/>ड<br/>ज<br/>ए<br/>४<br/>९<br/>८<br/>०<br/>९<br/>०</div><div class="col" style="left:167px;font-size:16px;line-height:18px;animation-duration:6.7s;animation-delay:-2.1s;opacity:0.19">च<br/>भ<br/>ड<br/>५<br/>य<br/>य<br/>ठ<br/>छ<br/>झ<br/>औ<br/>ई</div><div class="col" style="left:208px;font-size:16px;line-height:18px;animation-duration:7.6s;animation-delay:-5.6s;opacity:0.14">घ<br/>१<br/>फ<br/>झ<br/>ब<br/>प<br/>ज<br/>ठ<br/>द</div><div class="col" style="left:242px;font-size:16px;line-height:18px;animation-duration:8.5s;animation-delay:-6.1s;opacity:0.14">म<br/>अ<br/>न<br/>घ<br/>ब<br/>ठ<br/>२<br/>श<br/>य<br/>४<br/>ट<br/>४<br/>अ<br/>ई<br/>प<br/>प<br/>उ<br/>ड<br/>छ<br/>ढ<br/>ह<br/>५</div><div class="col" style="left:288px;font-size:16px;line-height:18px;animation-duration:6.6s;animation-delay:-2.8s;opacity:0.18">स<br/>भ<br/>ई<br/>ट<br/>द<br/>ए<br/>श<br/>ल<br/>७<br/>१<br/>ट<br/>ठ<br/>८</div><div class="col" style="left:321px;font-size:16px;line-height:18px;animation-duration:6.8s;animation-delay:-5.5s;opacity:0.07">झ<br/>द<br/>ड<br/>न<br/>४<br/>ज<br/>थ<br/>श</div><div class="col" style="left:367px;font-size:16px;line-height:18px;animation-duration:5.2s;animation-delay:-5.8s;opacity:0.08">ज<br/>म<br/>क<br/>भ<br/>८<br/>1<br/>४<br/>श<br/>प<br/>ध<br/>ख<br/>फ<br/>३<br/>म<br/>फ<br/>ओ<br/>०<br/>ओ<br/>ई<br/>श<br/>उ<br/>ल</div><div class="col" style="left:400px;font-size:16px;line-height:18px;animation-duration:8.8s;animation-delay:-4.3s;opacity:0.06">९<br/>अ<br/>थ<br/>औ<br/>अ<br/>भ<br/>५<br/>ओ<br/>ओ<br/>७<br/>९<br/>औ<br/>२<br/>९<br/>४</div><div class="col" style="left:444px;font-size:16px;line-height:18px;animation-duration:6.8s;animation-delay:-2.9s;opacity:0.19">थ<br/>ध<br/>ए<br/>१<br/>झ<br/>२<br/>८<br/>९</div><div class="col" style="left:488px;font-size:16px;line-height:18px;animation-duration:6.2s;animation-delay:-7.6s;opacity:0.07">६<br/>ज<br/>थ<br/>झ<br/>ग<br/>0<br/>ह<br/>0</div><div class="col" style="left:520px;font-size:16px;line-height:18px;animation-duration:6.9s;animation-delay:-7.3s;opacity:0.09">द<br/>0<br/>श<br/>८<br/>२<br/>२<br/>४<br/>५<br/>स<br/>ट<br/>0<br/>ह</div><div class="col" style="left:568px;font-size:16px;line-height:18px;animation-duration:6.3s;animation-delay:-1.9s;opacity:0.15">प<br/>ड<br/>ठ<br/>घ<br/>ढ<br/>७<br/>ह<br/>म<br/>१<br/>उ<br/>ज<br/>छ</div><div class="term " style="left:14px;top:14px;width:562px;height:312px"><div class="bar"><i></i><i></i><i></i>~/ — linguist</div><div class="in"><div class="ln dim" style="--w:45ch;animation-delay:0.20s;animation-duration:1.32s;animation-timing-function:steps(44)">$ linguist --top 6 --by bytes --public-repos</div><div class="rows"><div class="row fade" style="animation-delay:0.50s;opacity:0"><span class="nm bright">JavaScript</span><span class="br glow">██████████████████</span><span class="pc"> 38.6%</span></div><div class="row fade" style="animation-delay:0.68s;opacity:0"><span class="nm">Swift</span><span class="br glow">█████████████░░░░░</span><span class="pc"> 28.4%</span></div><div class="row fade" style="animation-delay:0.86s;opacity:0"><span class="nm">Python</span><span class="br glow">█████████████░░░░░</span><span class="pc"> 27.8%</span></div><div class="row fade" style="animation-delay:1.04s;opacity:0"><span class="nm">C++</span><span class="br glow">██░░░░░░░░░░░░░░░░</span><span class="pc">  5.2%</span></div></div></div><div class="foot"><span>8 repos · forks + markup excluded</span><span>updated Dec 19</span></div></div><div class="roll"></div><div class="crt"></div></div></foreignObject></svg>
